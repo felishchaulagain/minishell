@@ -1,0 +1,30 @@
+#ifndef MINISHELL_H
+#define MINISHELL_H
+
+#include <stdio.h>
+#include <string.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+#include <termios.h>
+#include <signal.h>
+
+#define MAX_INPUT 1024
+#define MAX_ARGS 64
+#define MAX_HISTORY 100
+#define MAX_COMMAND_LINES 1024
+
+//history.c
+void add_to_history(char const *cmd);
+const char *get_history_up();
+const char *get_history_down();
+void print_history();
+void reset_history_index();
+
+//input.c
+void disable_raw_mode();
+void enable_raw_mode();
+void read_input(char* buffer);
+
+#endif
