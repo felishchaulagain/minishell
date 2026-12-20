@@ -39,6 +39,10 @@ int main(){
 
         args[i] = NULL;
 
+        char* input_file = NULL;
+        char* output_file = NULL;
+        redirect(args, &input_file, &output_file);
+
         if(strcmp(args[0], "cd") == 0){ // condition for cd
             if(args[1] == NULL){
                 perror("cd : missing arguments");
@@ -53,6 +57,7 @@ int main(){
 
         if(pid == 0){ // child process
             signal(SIGINT,SIG_DFL);
+            redirect_apply(input_file, output_file);
             execvp(args[0], args);
             perror("Execvp failure");
             exit(EXIT_FAILURE);
@@ -71,3 +76,4 @@ int main(){
     }
     return 0;
 }
+

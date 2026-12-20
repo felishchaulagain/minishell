@@ -9,6 +9,7 @@
 #include <sys/wait.h>
 #include <termios.h>
 #include <signal.h>
+#include <fcntl.h>
 
 #define MAX_INPUT 1024
 #define MAX_ARGS 64
@@ -26,5 +27,9 @@ void reset_history_index();
 void disable_raw_mode();
 void enable_raw_mode();
 void read_input(char* buffer);
+
+//input/output redirecting
+void redirect(char** args, char** input_file, char** output_file);
+void redirect_apply(const char* input_file , const char* output_file);
 
 #endif
