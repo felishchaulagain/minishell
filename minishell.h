@@ -32,4 +32,7 @@ void read_input(char* buffer);
 void redirect(char** args, char** input_file, char** output_file);
 void redirect_apply(const char* input_file , const char* output_file);
 
+//pipes
+void exec_pipe(char** cmd1, char** cmd2);
+
 #endif

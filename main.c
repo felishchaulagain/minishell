@@ -39,6 +39,32 @@ int main(){
 
         args[i] = NULL;
 
+        if(args[0] == NULL) continue;
+
+        int pipe_index = -1;
+        for(int k = 0; args[k] != NULL; k++){
+
+            if(strcmp(args[k], "|") == 0){
+
+                pipe_index = k;
+
+                args[pipe_index] = NULL;
+
+                char** cmd1 = &args[0];
+                char** cmd2 = &args[pipe_index + 1];
+
+                if(cmd1[0] == NULL || cmd2[0] == NULL || strcmp(cmd2[0], "|") == 0){
+                    perror("Pipe : Invalid Pipe , cant handle two pipes D:");
+                }
+                else{
+                    exec_pipe(cmd1, cmd2);
+                }
+                break;
+            }
+        }
+        if(pipe_index != -1) continue;
+
+
         char* input_file = NULL;
         char* output_file = NULL;
         redirect(args, &input_file, &output_file);
