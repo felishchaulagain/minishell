@@ -28,19 +28,13 @@ int main(){
 
         //tokens sepration part
 
-        char* token = strtok(input, " "); 
-        int i = 0;
+        tokanizer(input, args);
 
-        while(token != NULL && i < MAX_ARGS ){
-            args[i] = token;
-            token = strtok(NULL, " ");
-            i++;
-        }
 
-        args[i] = NULL;
+        //fixes segmentation fault error when clicking enter without inputing :D
+        if(args[0] == NULL) continue; 
 
-        if(args[0] == NULL) continue;
-
+        //pipe checking function
         int pipe_index = -1;
         for(int k = 0; args[k] != NULL; k++){
 
@@ -50,6 +44,7 @@ int main(){
 
                 args[pipe_index] = NULL;
 
+                //making command 1 and command 2  ready to pass in execvp where it will ignore after null :D
                 char** cmd1 = &args[0];
                 char** cmd2 = &args[pipe_index + 1];
 

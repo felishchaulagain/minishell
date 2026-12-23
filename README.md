@@ -10,6 +10,8 @@ A custom Unix-like command shell written in C on Linux (WSL2 / Ubuntu) to learn 
 - Built-in exit command
 - Command history navigation (Up/Down arrows) using termios raw mode
 - Signal handling for ctrl+C 
+- input/output redirections (> and <)
+- quote parsing
 
 ## How to Compile & Run
 
@@ -20,7 +22,5 @@ gcc minishell.c -o minishell
 
 
 ## Next plans
-
-- I/O redirection (> and <)
-- Pipes (|)
-- Quote parsing for arguments with spaces
+- adding multi command support.
+- adding more i/0 redirections support.

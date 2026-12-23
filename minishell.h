@@ -35,4 +35,7 @@ void redirect_apply(const char* input_file , const char* output_file);
 //pipes
 void exec_pipe(char** cmd1, char** cmd2);
 
+//quote parsing
+void tokanizer(char* input, char** args);
+
 #endif

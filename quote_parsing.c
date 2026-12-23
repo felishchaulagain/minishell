@@ -1,31 +1,45 @@
 #include "minishell.h"
 
+void tokanizer(char* input, char** args){
 
-void tokenizing(char* input, char** args){
-
-    //"   ls -la" => "' ',' ',' ','l','s','\0','-','l','a','\0'"
-    // args[0],args[1],args[2]
-    char *p = input;
+    char* p = input;
     int i = 0;
+    char mem;
+    while(*p != '\0' && i < MAX_ARGS){
 
-    while(*p != '\0' && i < MAX_ARGS - 1){
-        while(*p == ' ') 
-        p++;
+        while(*p == ' ') p++;
 
-        if(*p == '\0'){
-            break;
-        }
+        if(*p == '\0') break;
 
-        args[i++] = p;
+        if(*p == '\'' || *p == '\"'){
 
-        while(*p != ' ' && *p != '\0')
-        p++;
-        
-        if(*p != '\0'){
-            *p = '\0';
+            mem = *p;
+
             p++;
+
+            args[i++] = p; 
+
+            while(*p != mem && *p != '\0') p++;
+
+            if(*p != '\0'){
+                *p = '\0';
+                p++;
+            }
+
+            continue;
+
         }
+
+         args[i++] = p; 
+
+        while(*p != ' ' && *p != '\0') p++;
+
+        if(*p != '\0'){
+                *p = '\0';
+                p++;
+            }
     }
+
     args[i] = NULL;
 
 }
