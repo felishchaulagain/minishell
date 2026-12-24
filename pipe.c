@@ -19,6 +19,12 @@ void exec_pipe(char** cmd1, char** cmd2){
         perror("Execpv error");
         exit(EXIT_FAILURE);
     }
+    else if(pid1 < 0){
+        perror("Fork failure");
+        close(fd[0]);
+        close(fd[1]);
+        return;
+    }
 
     pid_t pid2 = fork();
 
@@ -31,11 +37,18 @@ void exec_pipe(char** cmd1, char** cmd2){
         perror("Execpv error");
         exit(EXIT_FAILURE);
     }
+    else if(pid2 < 0){
+    perror("Fork failure");
+    close(fd[0]);
+    close(fd[1]);
+    waitpid(pid1, NULL, 0);
+    return;
+}
 
     close(fd[0]);
     close(fd[1]);
 
     waitpid(pid1, NULL, 0);
-    waitpid(pid1, NULL, 0);
+    waitpid(pid2, NULL, 0);
 
 }

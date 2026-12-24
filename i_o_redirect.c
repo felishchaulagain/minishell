@@ -9,7 +9,7 @@ void redirect(char** args, char** input_file, char** output_file){
     for(int k = 0; args[k] != NULL; k++){
         if(strcmp(args[k], ">") == 0){
             if(args[k + 1] == NULL){
-                perror("> : Missing arguments after >");
+                fprintf(stderr, "> : Missing arguments after >");
                 j = 0;
                 break;
             }
@@ -18,7 +18,7 @@ void redirect(char** args, char** input_file, char** output_file){
         }
         else if(strcmp(args[k], "<") == 0){
             if(args[k + 1] == NULL){
-                perror("< : Missing arguments after <");
+                fprintf(stderr, "< : Missing arguments after <");
                 j = 0;
                 break;
             }
@@ -43,7 +43,7 @@ void redirect_apply(const char* input_file , const char* output_file){
         close(fd);
     }
     if(output_file != NULL){
-        int fd = open(output_file, O_WRONLY | O_CREAT | O_TRUNC, 0777);
+        int fd = open(output_file, O_WRONLY | O_CREAT | O_TRUNC, 0644);
         if(fd < 0){
             perror("FD : error");
             exit(EXIT_FAILURE);

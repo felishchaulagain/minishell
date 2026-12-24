@@ -14,7 +14,9 @@ int main(){
 
         read_input(input);
 
-        add_to_history(input);
+        if(input[0] != '\0'){
+            add_to_history(input);
+        }
 
         if(strcmp(input, "printhistory") == 0){
             print_history();
@@ -26,10 +28,9 @@ int main(){
             break;
         }
 
-        //tokens sepration part
+        //tokens sepration part now packed in function i made :D
 
         tokanizer(input, args);
-
 
         //fixes segmentation fault error when clicking enter without inputing :D
         if(args[0] == NULL) continue; 
@@ -64,9 +65,11 @@ int main(){
         char* output_file = NULL;
         redirect(args, &input_file, &output_file);
 
+        if(args[0] == NULL) continue; 
+
         if(strcmp(args[0], "cd") == 0){ // condition for cd
             if(args[1] == NULL){
-                perror("cd : missing arguments");
+                fprintf(stderr, "cd : missing arguments\n");
             }
             else if(chdir(args[1]) != 0){
                 perror("Chdir failure");
